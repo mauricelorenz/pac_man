@@ -1,5 +1,7 @@
 import pygame
 from .game_levels import GameLevel
+from .pac_man import PacMan
+from .ghost import Ghost, GhostType
 from ..config import Config
 
 
@@ -26,6 +28,8 @@ class CoreGameEngine:
         self.font = pygame.font.Font(None, 36)
         self.show_main_menu = True
         self.game_level = GameLevel(self.screen)
+        self.pacman: None | PacMan = None
+        self.ghosts: list[Ghost] = []
         self.game_config = config
 
     def run_loop(self) -> None:
@@ -54,9 +58,10 @@ class CoreGameEngine:
             if event.type == pygame.QUIT:
                 self.running = False
         keys = pygame.key.get_pressed()
-
         if keys[pygame.K_SPACE]:
             self.show_main_menu = False
+        if self.pacman:
+            self.pacman.handle_user_input(keys)
 
     def main_menu(self) -> None:
 
@@ -87,4 +92,28 @@ class CoreGameEngine:
             )
 
     def load_game_levels(self) -> None:
+        if not self.pacman:
+            self.pacman = PacMan(7, 3, 15, 15, self.screen, self.game_level)
+            self.ghosts = [
+                Ghost(6, 9, 15, self.screen, self.game_level, self.pacman),
+                Ghost(
+                    6, 5, 15,
+                    self.screen, self.game_level,
+                    self.pacman, GhostType.SPEEDY
+                ),
+                Ghost(
+                    6, 6, 15,
+                    self.screen, self.game_level,
+                    self.pacman, GhostType.CLYDE
+                ),
+                Ghost(
+                    6, 8, 15,
+                    self.screen, self.game_level,
+                    self.pacman, GhostType.BASHFUL
+                )
+            ]
+
         self.game_level.run()
+        self.pacman.draw()
+        for ghost in self.ghosts:
+            ghost.draw()

@@ -1,7 +1,8 @@
 import sys
 
-from src.parser import parse_config
 from src.game_core.game import CoreGameEngine
+from src.high_score import HighScore
+from src.parser import parse_config
 
 
 def main() -> None:
@@ -17,7 +18,8 @@ def main() -> None:
     except ValueError as e:
         print(f"Invalid content in file '{path}': {e}", file=sys.stderr)
         sys.exit(1)
-
+    high_score = HighScore()
+    high_score.load(config_file.highscore_filename)
     engine = CoreGameEngine(config=config_file)
     engine.run_loop()
 

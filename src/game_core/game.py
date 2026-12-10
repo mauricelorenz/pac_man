@@ -4,6 +4,7 @@ from .pac_man import PacMan
 from .ghost import Ghost, GhostType
 from ..config import Config
 from ..game_menu.main_menu import MainMenu
+from ..high_score import HighScore
 
 
 class CoreGameEngine:
@@ -33,14 +34,14 @@ class CoreGameEngine:
         self.game_config = config
         self.menu = MainMenu(self.screen, width, height)
 
-    def run_loop(self) -> None:
+    def run_loop(self, high_score: HighScore) -> None:
         while self.running:
 
             self.handle_events()
 
             # RENDER YOUR GAME HERE
             if self.show_main_menu:
-                self.menu.show()
+                self.menu.show(high_score)
             else:
                 self.load_game_levels()
 

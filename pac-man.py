@@ -21,7 +21,8 @@ def main() -> None:
     high_score = HighScore()
     high_score.load(config_file.highscore_filename)
     engine = CoreGameEngine(config=config_file)
-    engine.run_loop()
+    engine.run_loop(high_score)
+    high_score.save(config_file.highscore_filename)
 
 
 if __name__ == "__main__":

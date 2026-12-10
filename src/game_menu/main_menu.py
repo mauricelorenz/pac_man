@@ -1,5 +1,8 @@
 import pygame
 
+from ..high_score import HighScore
+
+
 class MainMenu:
     def __init__(self, screen: pygame.Surface, width: int, height: int):
         pygame.font.init()
@@ -8,7 +11,7 @@ class MainMenu:
         self.height = height
         self.font = pygame.font.Font(None, 36)
 
-    def show(self):
+    def show(self, high_score: HighScore) -> None:
         def write_text_to_screen(
             txt: str, px: int, py: int,
             color: tuple[int, int, int] = (255, 255, 255)
@@ -29,8 +32,8 @@ class MainMenu:
             "High Scores", self.width // 2, 300
         )
 
-        for i in range(4):
+        for i, entry in enumerate(high_score.entries):
             write_text_to_screen(
-                f"Player{i+1}  200",
-                self.width // 2, 340 + (25 * i)
+                f"{i + 1}. {entry['name']} ({entry['score']})",
+                self.width // 2, 340 + (30 * i)
             )

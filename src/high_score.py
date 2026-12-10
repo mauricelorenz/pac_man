@@ -42,6 +42,23 @@ class HighScore:
             self.entries.append(entry)
         self.entries.sort(key=lambda e: e["score"], reverse=True)
 
+    def add(self, name: str, score: int) -> bool:
+        if self._validate_name(name):
+            self.entries.append({"name": name, "score": score})
+            self.entries.sort(key=lambda e: e["score"], reverse=True)
+            return True
+        return False
+
+    def save(self, path: str) -> None:
+        try:
+            with open(path, "w") as f:
+                json.dump(self.entries, f, sort_keys=True, indent=2)
+        except OSError as e:
+            print(
+                f"Cannot write to '{path}': {e.strerror or e}.",
+                file=sys.stderr
+            )
+
     def _validate_name(self, name: Any) -> bool:
         if not isinstance(name, str):
             self._log_warning("name", "Not a string")

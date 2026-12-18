@@ -1,0 +1,5 @@
+[
+  {"name": "foo", "score": 100}
+  {"name": "bar", "score": 200},
+  {"name": "baz", "score": 300}
+]
